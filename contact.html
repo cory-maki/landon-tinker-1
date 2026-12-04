@@ -38,6 +38,8 @@
     });
     render(['sml-soc-contact'],soc);
     render(['sml-news-contact'],news);
+    const ci=document.getElementById('ci-soc-contact');
+    if(ci&&soc){ci.innerHTML='';soc.forEach(l=>{const a=document.createElement('a');a.className='cisoc';a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=l.name;ci.appendChild(a);});}
   }
   document.addEventListener('DOMContentLoaded',loadSBLinks);
 })();
@@ -82,10 +84,9 @@
       "sameAs": [
         "https://www.instagram.com/landon_tinker/",
         "https://www.linkedin.com/in/landon-tinker-754270268",
-        "https://vimeo.com/landontinker",
-        "https://www.reddit.com/user/LandonTinker/",
-        "https://www.producthunt.com/@landontinker",
-        "https://gravatar.com/landontinker"
+        "https://medium.com/@landontinker",
+        "https://www.slideshare.net/landontinker",
+        "https://landontinker.wixsite.com/landon-tinker"
       ]
     },
     {
@@ -152,6 +153,10 @@
       <div>
         <div class="ci-lbl">Location</div>
         <div class="ci-val">Texas, USA</div>
+      </div>
+      <div>
+        <div class="ci-lbl">Social &amp; Profiles</div>
+        <div class="ci-soc" id="ci-soc-contact"></div>
       </div>
     </div>
   </div>
