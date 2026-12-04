@@ -1,0 +1,15 @@
+# Keep the .html links exactly as written in the HTML files.
+# Netlify's Pretty URLs post-processing was rewriting them to /about, /contact, etc.
+[build.processing.html]
+  pretty_urls = false
+
+# Redirect extensionless page URLs (e.g. /about, /about/) to the .html canonical
+# (e.g. /about.html) with a 301. A plain _redirects rule cannot do this on Netlify,
+# because /about and /about.html are treated as the same file (shadowing).
+[build]
+  publish = "."
+  edge_functions = "netlify/edge-functions"
+
+[[edge_functions]]
+  function = "html-redirect"
+  path = "/*"
